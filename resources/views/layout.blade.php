@@ -26,6 +26,7 @@
         <a href="{{ route('panel.categories.index') }}">Categorías</a>
         <a href="{{ route('products.index') }}">Ver la tienda</a>
     </nav>
+    @include('menu')
     <h1>{{ $title }}</h1>
     @if (session('status'))
         <p class="status">{{ session('status') }}</p>
