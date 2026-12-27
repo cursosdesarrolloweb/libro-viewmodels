@@ -1,10 +1,12 @@
 @extends('layout')
 @section('content')
-    <p>
-        <a href="{{ route('panel.products.create') }}">
-            Producto nuevo
-        </a>
-    </p>
+    @can('create', App\Models\Product::class)
+        <p>
+            <a href="{{ route('panel.products.create') }}">
+                Producto nuevo
+            </a>
+        </p>
+    @endcan
 
     <form class="filter" action="{{ route('panel.products.index') }}">
         <select name="category_id">
@@ -49,7 +51,13 @@
                 <td><x-date :value="$product->available_from" /></td>
                 <td><x-status :status="$product->status" /></td>
                 <td>{{ $product->isVisible() ? 'Sí' : 'No' }}</td>
-                <td><a href="{{ route('panel.products.edit', $product) }}">Editar</a></td>
+                <td>
+                    @can('update', $product)
+                        <a href="{{ route('panel.products.edit', $product) }}">
+                            Editar
+                        </a>
+                    @endcan
+                </td>
             </tr>
         @empty
             <tr><td colspan="7">{{ $emptyMessage }}</td></tr>
