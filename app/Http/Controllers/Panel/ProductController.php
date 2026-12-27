@@ -4,13 +4,12 @@ namespace App\Http\Controllers\Panel;
 
 use App\Actions\Products\CreateProductAction;
 use App\Actions\Products\UpdateProductAction;
-use App\Enums\ProductStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\IndexProductRequest;
 use App\Http\Requests\StoreProductRequest;
-use App\Models\Category;
 use App\Models\Product;
 use App\ViewModels\Products\IndexProductViewModel;
+use App\ViewModels\Products\UpsertProductViewModel;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -26,26 +25,18 @@ class ProductController extends Controller
 
     public function create(): View
     {
-        return view('panel.products.create', [
-            'title' => 'Producto nuevo',
-            'categories' => Category::options(),
-            'statuses' => ProductStatus::options(),
-        ]);
+        return view(
+            'panel.products.form',
+            new UpsertProductViewModel(new Product),
+        );
     }
 
     public function edit(Product $product): View
     {
-        return view('panel.products.edit', [
-            'title' => "Editar {$product->name}",
-            'product' => $product,
-            'price' => number_format(
-                $product->price / 100, 2, '.', '',
-            ),
-            'availableFrom' => $product->available_from
-                ?->setTimezone('Europe/Madrid')
-                ->format('Y-m-d\TH:i'),
-            'statuses' => ProductStatus::options(),
-        ]);
+        return view(
+            'panel.products.form',
+            new UpsertProductViewModel($product),
+        );
     }
 
     public function store(

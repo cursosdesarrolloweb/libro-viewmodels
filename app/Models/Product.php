@@ -17,6 +17,11 @@ class Product extends Model
         'available_from', 'is_available',
     ];
 
+    protected $attributes = [
+        'status' => 'draft',
+        'is_available' => false,
+    ];
+
     protected function casts(): array
     {
         return [
