@@ -12,7 +12,7 @@
             <option value="">Todas las categorías</option>
             @foreach ($categories as $category)
                 <option value="{{ $category->id }}"
-                    @selected(request('category_id') == $category->id)>
+                    @selected($filters->categoryId === $category->id)>
                     {{ $category->name }}
                 </option>
             @endforeach
@@ -21,10 +21,21 @@
             <option value="">Todos los estados</option>
             @foreach ($statuses as $value => $label)
                 <option value="{{ $value }}"
-                    @selected(request('status') === $value)>
+                    @selected($filters->status?->value === $value)>
                     {{ $label }}
                 </option>
             @endforeach
+        </select>
+        <select name="is_available">
+            <option value="">A la venta o retirados</option>
+            <option value="1"
+                @selected($filters->isAvailable === true)>
+                A la venta
+            </option>
+            <option value="0"
+                @selected($filters->isAvailable === false)>
+                Retirados
+            </option>
         </select>
         <button>Filtrar</button>
     </form>

@@ -20,6 +20,11 @@ class IndexProductViewModel extends ViewModel
         return 'Productos';
     }
 
+    public function filters(): ProductFiltersData
+    {
+        return $this->filters;
+    }
+
     /** @return LengthAwarePaginator<int, Product> */
     public function products(): LengthAwarePaginator
     {
@@ -30,6 +35,8 @@ class IndexProductViewModel extends ViewModel
                 ->where('category_id', $filters->categoryId))
             ->when($filters->status, fn ($query) => $query
                 ->where('status', $filters->status))
+            ->when($filters->isAvailable !== null, fn ($query) =>
+                $query->where('is_available', $filters->isAvailable))
             ->latest()->paginate(10)->withQueryString());
     }
 

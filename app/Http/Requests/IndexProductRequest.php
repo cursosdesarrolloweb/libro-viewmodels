@@ -16,6 +16,7 @@ class IndexProductRequest extends FormRequest
             'status' => [
                 'nullable', Rule::enum(ProductStatus::class),
             ],
+            'is_available' => ['nullable', 'boolean'],
         ];
     }
 
@@ -28,6 +29,9 @@ class IndexProductRequest extends FormRequest
                 ? $data->integer('category_id')
                 : null,
             status: $data->enum('status', ProductStatus::class),
+            isAvailable: $data->filled('is_available')
+                ? $data->boolean('is_available')
+                : null,
         );
     }
 }
