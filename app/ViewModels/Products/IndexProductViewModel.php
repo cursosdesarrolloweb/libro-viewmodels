@@ -25,16 +25,20 @@ class IndexProductViewModel extends ViewModel
     {
         $filters = $this->filters;
 
-        return Product::with('category')
+        return once(fn () => Product::with('category')
             ->when($filters->categoryId, fn ($query) => $query
                 ->where('category_id', $filters->categoryId))
             ->when($filters->status, fn ($query) => $query
                 ->where('status', $filters->status))
-            ->latest()->paginate(10)->withQueryString();
+            ->latest()->paginate(10)->withQueryString());
     }
 
     public function emptyMessage(): string
     {
+        if ($this->products()->total() > 0) {
+            return 'En esta página no hay productos.';
+        }
+
         return $this->filters->isEmpty()
             ? 'Todavía no hay productos.'
             : 'Ningún producto coincide con el filtro.';
