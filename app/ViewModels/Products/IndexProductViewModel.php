@@ -6,11 +6,14 @@ use App\DataTransferObjects\Products\ProductFiltersData;
 use App\Enums\ProductStatus;
 use App\Models\Category;
 use App\Models\Product;
+use App\ViewModels\Products\Concerns\FiltersProducts;
 use App\ViewModels\ViewModel;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 class IndexProductViewModel extends ViewModel
 {
+    use FiltersProducts;
+
     public function __construct(
         private readonly ProductFiltersData $filters,
     ) {}
@@ -28,16 +31,8 @@ class IndexProductViewModel extends ViewModel
     /** @return LengthAwarePaginator<int, Product> */
     public function products(): LengthAwarePaginator
     {
-        $filters = $this->filters;
-
-        return once(fn () => Product::with('category')
-            ->when($filters->categoryId, fn ($query) => $query
-                ->where('category_id', $filters->categoryId))
-            ->when($filters->status, fn ($query) => $query
-                ->where('status', $filters->status))
-            ->when($filters->isAvailable !== null, fn ($query) =>
-                $query->where('is_available', $filters->isAvailable))
-            ->latest()->paginate(10)->withQueryString());
+        return once(fn () => $this->filteredProducts($this->filters)
+            ->paginate(10)->withQueryString());
     }
 
     public function emptyMessage(): string
