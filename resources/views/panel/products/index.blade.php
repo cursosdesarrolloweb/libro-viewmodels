@@ -10,10 +10,10 @@
     <form class="filter" action="{{ route('panel.products.index') }}">
         <select name="category_id">
             <option value="">Todas las categorías</option>
-            @foreach ($categories as $category)
-                <option value="{{ $category->id }}"
-                    @selected($filters->categoryId === $category->id)>
-                    {{ $category->name }}
+            @foreach ($categories as $id => $name)
+                <option value="{{ $id }}"
+                    @selected($filters->categoryId === $id)>
+                    {{ $name }}
                 </option>
             @endforeach
         </select>

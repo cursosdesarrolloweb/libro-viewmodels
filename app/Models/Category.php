@@ -12,6 +12,12 @@ class Category extends Model
 
     protected $fillable = ['name'];
 
+    /** @return array<int, string> */
+    public static function options(): array
+    {
+        return self::orderBy('name')->pluck('name', 'id')->all();
+    }
+
     public function products(): HasMany
     {
         return $this->hasMany(Product::class);

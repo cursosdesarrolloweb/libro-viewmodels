@@ -3,11 +3,11 @@
 namespace App\ViewModels\Products;
 
 use App\DataTransferObjects\Products\ProductFiltersData;
+use App\Enums\ProductStatus;
 use App\Models\Category;
 use App\Models\Product;
 use App\ViewModels\ViewModel;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
-use Illuminate\Database\Eloquent\Collection;
 
 class IndexProductViewModel extends ViewModel
 {
@@ -51,18 +51,15 @@ class IndexProductViewModel extends ViewModel
             : 'Ningún producto coincide con el filtro.';
     }
 
-    /** @return Collection<int, Category> */
-    public function categories(): Collection
+    /** @return array<int, string> */
+    public function categories(): array
     {
-        return Category::orderBy('name')->get();
+        return Category::options();
     }
 
     /** @return array<string, string> */
     public function statuses(): array
     {
-        return [
-            'draft' => 'Sin publicar',
-            'published' => 'Publicado',
-        ];
+        return ProductStatus::options();
     }
 }

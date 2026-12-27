@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Panel;
 
 use App\Actions\Products\CreateProductAction;
 use App\Actions\Products\UpdateProductAction;
+use App\Enums\ProductStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\IndexProductRequest;
 use App\Http\Requests\StoreProductRequest;
@@ -27,11 +28,8 @@ class ProductController extends Controller
     {
         return view('panel.products.create', [
             'title' => 'Producto nuevo',
-            'categories' => Category::orderBy('name')->get(),
-            'statuses' => [
-                'draft' => 'Sin publicar',
-                'published' => 'Publicado',
-            ],
+            'categories' => Category::options(),
+            'statuses' => ProductStatus::options(),
         ]);
     }
 
@@ -46,10 +44,7 @@ class ProductController extends Controller
             'availableFrom' => $product->available_from
                 ?->setTimezone('Europe/Madrid')
                 ->format('Y-m-d\TH:i'),
-            'statuses' => [
-                'draft' => 'Sin publicar',
-                'published' => 'Publicado',
-            ],
+            'statuses' => ProductStatus::options(),
         ]);
     }
 

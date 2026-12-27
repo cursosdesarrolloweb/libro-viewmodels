@@ -8,8 +8,8 @@
         <label>Categoría
             <select name="category_id">
                 <option value="">Sin categoría</option>
-                @foreach ($categories as $category)
-                    <option value="{{ $category->id }}" @selected(old('category_id') === $category->id)>{{ $category->name }}</option>
+                @foreach ($categories as $id => $name)
+                    <option value="{{ $id }}" @selected(old('category_id') === $id)>{{ $name }}</option>
                 @endforeach
             </select>
         </label>
