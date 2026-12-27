@@ -30,7 +30,7 @@
     </form>
 
     <table>
-        <tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Se publica</th><th>Estado</th><th></th></tr>
+        <tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Se publica</th><th>Estado</th><th>En la tienda</th><th></th></tr>
         @forelse ($products as $product)
             <tr>
                 <td>{{ $product->name }}</td>
@@ -44,10 +44,11 @@
                         <span class="bg-gray-100">Sin publicar</span>
                     @endif
                 </td>
+                <td>{{ $product->isVisible() ? 'Sí' : 'No' }}</td>
                 <td><a href="{{ route('panel.products.edit', $product) }}">Editar</a></td>
             </tr>
         @empty
-            <tr><td colspan="6">{{ $emptyMessage }}</td></tr>
+            <tr><td colspan="7">{{ $emptyMessage }}</td></tr>
         @endforelse
     </table>
 

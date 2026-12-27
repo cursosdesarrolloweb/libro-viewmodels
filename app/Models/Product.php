@@ -31,6 +31,12 @@ class Product extends Model
         return $this->belongsTo(Category::class);
     }
 
+    public function isVisible(): bool
+    {
+        return $this->status === ProductStatus::Published
+            && ! $this->available_from?->isFuture();
+    }
+
     public function scopeVisible(Builder $query): void
     {
         $query->where('status', ProductStatus::Published)
