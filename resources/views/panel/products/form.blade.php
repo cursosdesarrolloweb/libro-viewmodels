@@ -4,26 +4,18 @@
         @csrf
         @method($method)
 
-        <label>
-            Nombre
-            <input name="name" value="{{ $data['name'] }}">
-        </label>
-        <label>
-            Precio en euros
-            <input name="price" value="{{ $data['price'] }}"
-                type="number" step="0.01" min="0.01">
-        </label>
+        <x-field name="name" label="Nombre" :value="$data['name']" />
+        <x-field name="price" label="Precio en euros"
+            :value="$data['price']"
+            type="number" step="0.01" min="0.01" />
         <label>
             Descripción
             <textarea name="description">{{
-                $data['description']
+                old('description', $data['description'])
             }}</textarea>
         </label>
-        <label>
-            Se publica
-            <input name="available_from" type="datetime-local"
-                value="{{ $data['available_from'] }}">
-        </label>
+        <x-field name="available_from" label="Se publica"
+            :value="$data['available_from']" type="datetime-local" />
         <label>
             Categoría
             <select name="category_id">
