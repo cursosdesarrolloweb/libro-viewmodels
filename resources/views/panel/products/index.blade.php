@@ -41,7 +41,7 @@
                     @if ($product->status === ProductStatus::Published)
                         <span class="bg-green-100">Publicado</span>
                     @else
-                        <span class="bg-gray-100">Borrador</span>
+                        <span class="bg-gray-100">Sin publicar</span>
                     @endif
                 </td>
                 <td><a href="{{ route('panel.products.edit', $product) }}">Editar</a></td>

@@ -31,7 +31,7 @@ class ProductController extends Controller
             'products' => $products,
             'categories' => Category::orderBy('name')->get(),
             'statuses' => [
-                'draft' => 'Borrador',
+                'draft' => 'Sin publicar',
                 'published' => 'Publicado',
             ],
             'emptyMessage' => $categoryId || $status
@@ -46,7 +46,7 @@ class ProductController extends Controller
             'title' => 'Producto nuevo',
             'categories' => Category::orderBy('name')->get(),
             'statuses' => [
-                'draft' => 'Borrador',
+                'draft' => 'Sin publicar',
                 'published' => 'Publicado',
             ],
         ]);
@@ -64,7 +64,7 @@ class ProductController extends Controller
                 ?->setTimezone('Europe/Madrid')
                 ->format('Y-m-d\TH:i'),
             'statuses' => [
-                'draft' => 'Borrador',
+                'draft' => 'Sin publicar',
                 'published' => 'Publicado',
             ],
         ]);
