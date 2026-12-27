@@ -1,4 +1,3 @@
-@use('App\Enums\ProductStatus')
 @extends('layout')
 @section('content')
     <p>
@@ -46,15 +45,9 @@
             <tr>
                 <td>{{ $product->name }}</td>
                 <td>{{ $product->category?->name ?? 'Sin categoría' }}</td>
-                <td>{{ number_format($product->price / 100, 2, ',', '.') }} €</td>
-                <td>{{ $product->available_from?->format('d/m/Y H:i') }}</td>
-                <td>
-                    @if ($product->status === ProductStatus::Published)
-                        <span class="bg-green-100">Publicado</span>
-                    @else
-                        <span class="bg-gray-100">Sin publicar</span>
-                    @endif
-                </td>
+                <td><x-price :cents="$product->price" /></td>
+                <td><x-date :value="$product->available_from" /></td>
+                <td><x-status :status="$product->status" /></td>
                 <td>{{ $product->isVisible() ? 'Sí' : 'No' }}</td>
                 <td><a href="{{ route('panel.products.edit', $product) }}">Editar</a></td>
             </tr>

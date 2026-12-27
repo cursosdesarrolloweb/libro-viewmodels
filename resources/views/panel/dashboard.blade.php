@@ -3,8 +3,8 @@
     <p>Pendientes de pago: {{ $pending }}</p>
     <p>Por enviar: {{ $toShip }}</p>
     <p>Enviados: {{ $shipped }}</p>
-    <p>Ventas: {{ number_format($sales / 100, 2, ',', '.') }} €</p>
-    <p>Pedido medio: {{ number_format($average / 100, 2, ',', '.') }} €</p>
+    <p>Ventas: <x-price :cents="$sales" /></p>
+    <p>Pedido medio: <x-price :cents="$average" /></p>
 
     <h2>Últimos productos</h2>
     <ul>

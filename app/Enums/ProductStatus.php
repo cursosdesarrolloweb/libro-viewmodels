@@ -15,6 +15,14 @@ enum ProductStatus: string
         };
     }
 
+    public function color(): string
+    {
+        return match ($this) {
+            self::Draft => 'bg-gray-100',
+            self::Published => 'bg-green-100',
+        };
+    }
+
     /** @return array<string, string> */
     public static function options(): array
     {

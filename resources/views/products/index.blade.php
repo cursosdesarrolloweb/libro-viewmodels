@@ -2,7 +2,7 @@
 @section('content')
     <ul>
         @foreach ($products as $product)
-            <li>{{ $product->name }}: {{ number_format($product->price / 100, 2, ',', '.') }} €</li>
+            <li>{{ $product->name }}: <x-price :cents="$product->price" /></li>
         @endforeach
     </ul>
 
